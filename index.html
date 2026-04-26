@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Gatzoneta – Cuina marinera creativa a Palamós</title>
+  <meta name="description" content="La Gatzoneta, restaurant de cuina marinera creativa al casc antic de Palamós. Producte local de la Costa Brava, tapes creatives, arrossos i marisc." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --white: #ffffff;
+      --off-white: #f7f5f2;
+      --light-gray: #f0eee9;
+      --red: #d42b2b;
+      --red-dark: #b52222;
+      --blue: #2196c4;
+      --blue-dark: #1778a0;
+      --text-dark: #1a1a1a;
+      --text-mid: #555555;
+      --text-light: #888888;
+      --border: rgba(0,0,0,0.08);
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--white);
+      color: var(--text-dark);
+      font-weight: 300;
+      line-height: 1.65;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2.5rem;
+      height: 68px;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      display: flex; align-items: center;
+      text-decoration: none;
+    }
+    .nav-logo img { height: 44px; width: auto; }
+    .nav-logo-placeholder {
+      height: 44px; width: 44px;
+      background: var(--red);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-family: var(--font-serif);
+      font-size: 1.1rem; font-weight: 700;
+    }
+    .nav-links {
+      display: flex; gap: 2rem; list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--text-mid);
+      transition: color 0.2s;
+      letter-spacing: 0.01em;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text-dark); }
+    .nav-right { display: flex; align-items: center; gap: 1rem; }
+    .btn-reservar-nav {
+      background: var(--blue);
+      color: var(--white);
+      border: none; cursor: pointer;
+      padding: 0.6rem 1.3rem;
+      border-radius: 6px;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: background 0.2s;
+      text-decoration: none;
+    }
+    .btn-reservar-nav:hover { background: var(--blue-dark); }
+    .lang-switcher { position: relative; }
+    .lang-btn {
+      font-size: 0.75rem; letter-spacing: 0.08em;
+      color: var(--text-mid); cursor: pointer;
+      text-transform: uppercase;
+      background: none; border: 1px solid var(--border);
+      padding: 0.3rem 0.7rem; border-radius: 4px;
+      font-family: var(--font-sans);
+      display: flex; align-items: center; gap: 0.3rem;
+      transition: all 0.2s;
+    }
+    .lang-btn:hover { border-color: var(--red); color: var(--red); }
+    .lang-dropdown {
+      display: none;
+      position: absolute; top: calc(100% + 6px); right: 0;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+      min-width: 120px;
+      z-index: 200;
+    }
+    .lang-dropdown.open { display: block; }
+    .lang-dropdown button {
+      display: block; width: 100%;
+      padding: 0.55rem 1rem;
+      background: none; border: none;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      text-align: left; cursor: pointer;
+      color: var(--text-mid);
+      transition: background 0.15s;
+    }
+    .lang-dropdown button:hover { background: var(--off-white); color: var(--red); }
+    .lang-dropdown button.active-lang { color: var(--red); font-weight: 500; }
+
+    /* ── HAMBURGER ── */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 6px;
+    }
+    .hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--text-dark); border-radius: 2px;
+    }
+    #mobile-nav {
+      display: none;
+      position: fixed;
+      top: 68px; left: 0; right: 0;
+      background: rgba(255,255,255,0.98);
+      border-bottom: 1px solid var(--border);
+      z-index: 999;
+      padding: 0.5rem 0 1rem;
+    }
+    #mobile-nav a {
+      display: block;
+      text-decoration: none;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      color: var(--text-mid);
+      padding: 0.85rem 2rem;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.2s;
+    }
+    #mobile-nav a:last-child { border-bottom: none; }
+    #mobile-nav a:hover { color: var(--red); }
+    @media (max-width: 700px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+    }
+
+    /* ── PAGE SYSTEM ── */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative;
+      height: 100vh; min-height: 580px;
+      display: flex; align-items: center;
+      padding: 0 5rem;
+      overflow: hidden;
+      margin-top: 0;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        to right,
+        rgba(0,0,0,0.55) 0%,
+        rgba(0,0,0,0.2) 60%,
+        rgba(0,0,0,0.1) 100%
+      ),
+      url('https://i.imgur.com/HrPQoIQ.jpeg') center/cover no-repeat;
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      color: var(--white);
+      max-width: 640px;
+    }
+    .hero-location {
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      opacity: 0.85;
+      margin-bottom: 1rem;
+    }
+    .hero-content h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 5vw, 4.2rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 1.2rem;
+    }
+    .hero-content p {
+      font-size: 1rem;
+      opacity: 0.88;
+      max-width: 460px;
+      margin-bottom: 2.2rem;
+      line-height: 1.6;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-red {
+      background: var(--red);
+      color: var(--white);
+      padding: 0.85rem 1.8rem;
+      border-radius: 4px;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none; cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-red:hover { background: var(--red-dark); }
+    .btn-outline-white {
+      background: transparent;
+      color: var(--white);
+      padding: 0.85rem 1.8rem;
+      border-radius: 4px;
+      border: 1.5px solid rgba(255,255,255,0.8);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-outline-white:hover { background: rgba(255,255,255,0.12); }
+
+    /* ── SECCIONS ── */
+    .section-tag {
+      font-size: 0.85rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--red);
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text-dark);
+      margin-bottom: 1.2rem;
+    }
+    .section-text {
+      color: var(--text-mid);
+      font-size: 0.95rem;
+      line-height: 1.75;
+      margin-bottom: 0.8rem;
+    }
+
+    /* ── HISTÒRIA ── */
+    #historia {
+      padding: 7rem 5rem;
+      background: var(--white);
+    }
+    .historia-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .historia-quote {
+      background: var(--off-white);
+      border-left: 3px solid var(--red);
+      padding: 1.2rem 1.5rem;
+      margin-top: 2.5rem;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.93rem;
+      color: var(--text-mid);
+      line-height: 1.7;
+      border-radius: 0 4px 4px 0;
+      text-align: center;
+      border-left: none;
+      border-top: 3px solid var(--red);
+      padding-top: 1.2rem;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .feature-card {
+      background: var(--off-white);
+      border-radius: 8px;
+      padding: 1.4rem;
+      border: 1px solid var(--border);
+    }
+    .feature-card .icon {
+      font-size: 1.4rem;
+      margin-bottom: 0.6rem;
+      color: var(--red);
+    }
+    .feature-card h4 {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-dark);
+      line-height: 1.3;
+    }
+
+    /* ── CARTA ── */
+    #carta {
+      padding: 6rem 5rem;
+      background: var(--off-white);
+    }
+    .carta-intro { margin-bottom: 3.5rem; }
+    .carta-intro p { color: var(--text-mid); font-size: 0.95rem; max-width: 600px; }
+
+    .carta-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-bottom: 4rem;
+      padding-bottom: 4rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .carta-block:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .carta-block.reverse .carta-text { order: 1; }
+    .carta-block.reverse .carta-img { order: 2; }
+
+    .carta-text h3 {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--text-dark);
+    }
+    .carta-list { list-style: none; }
+    .carta-list li {
+      display: flex; align-items: flex-start; gap: 0.6rem;
+      padding: 0.3rem 0;
+      font-size: 1.05rem;
+      color: var(--text-mid);
+      line-height: 1.6;
+    }
+    .carta-list li::before {
+      content: '●';
+      color: var(--red);
+      font-size: 0.45rem;
+      margin-top: 0.5rem;
+      flex-shrink: 0;
+    }
+    .carta-img {
+      width: 100%; aspect-ratio: 4/3;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .carta-img img { width: 100%; height: 100%; object-fit: cover; }
+    .img-placeholder {
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, #d4c4b0, #b8a48c);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.8rem; letter-spacing: 0.1em;
+      min-height: 260px;
+      border-radius: 8px;
+    }
+
+    /* ── ESPAI ── */
+    #espai {
+      padding: 6rem 5rem;
+      background: var(--white);
+    }
+    .espai-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+      margin-bottom: 5rem;
+    }
+    .espai-img {
+      width: 100%; aspect-ratio: 4/3;
+      border-radius: 8px;
+      overflow: visible;
+      position: relative;
+    }
+    .espai-img img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
+
+
+    .espai-img-nav {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      background: rgba(0,0,0,0.45); color: white; border: none;
+      font-size: 1.6rem; line-height: 1; cursor: pointer;
+      padding: 0.5rem 0.75rem; z-index: 10;
+      transition: background 0.2s; border-radius: 4px;
+    }
+    .espai-img-nav:hover { background: rgba(0,0,0,0.7); }
+    .espai-img-nav.prev { left: 0.5rem; }
+    .espai-img-nav.next { right: 0.5rem; }
+    .espai-img-counter {
+      position: absolute; bottom: 0.6rem; left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,0.45); color: white;
+      font-size: 0.72rem; padding: 0.2rem 0.7rem;
+      border-radius: 10px; pointer-events: none;
+    }
+    /* RESSENYES */
+    .ressenyes-tag {
+      text-align: center;
+      font-size: 0.85rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--red);
+      font-weight: 700;
+      margin-bottom: 2rem;
+    }
+    .ressenyes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .ressenyacard {
+      background: var(--off-white);
+      border-radius: 8px;
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+    }
+    .stars { color: var(--red); font-size: 1rem; margin-bottom: 0.7rem; }
+    .ressenyacard p {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.92rem;
+      color: var(--text-mid);
+      line-height: 1.6;
+    }
+
+    /* ── RESERVES ── */
+    #reserves {
+      padding: 6rem 5rem;
+      background: var(--blue);
+      color: var(--white);
+    }
+    .reserves-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+    .reserves-header .section-tag { color: rgba(255,255,255,0.7); }
+    .reserves-header .section-title { color: var(--white); }
+    .reserves-header p { color: rgba(255,255,255,0.8); max-width: 520px; margin: 0 auto; font-size: 0.95rem; }
+
+    .reserves-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .reserves-left h3 {
+      font-size: 1rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      opacity: 0.9;
+      margin-bottom: 0.8rem;
+      font-weight: 600;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .reserves-tel {
+      font-family: var(--font-serif);
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+      color: var(--white);
+      text-decoration: none;
+      display: block;
+    }
+    .reserves-tel:hover { opacity: 0.85; }
+    .reserves-tel-2 {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 400;
+      margin-bottom: 1.5rem;
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      display: block;
+    }
+    .reserves-notes p {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 0.4rem;
+      line-height: 1.5;
+    }
+    .horari-header {
+      font-size: 1rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      opacity: 0.9;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .horari-table { width: 100%; border-collapse: collapse; }
+    .horari-table tr td {
+      padding: 0.5rem 0;
+      font-size: 0.88rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.85);
+    }
+    .horari-table tr td:last-child { text-align: right; }
+    .horari-table tr td.tancat { color: rgba(255,255,255,0.35); }
+    .horari-table tr:last-child td { border-bottom: none; }
+
+    /* ── CONTACTE ── */
+    #contacte {
+      padding: 5rem 5rem;
+      background: var(--white);
+    }
+    .contacte-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .contacte-title {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+    }
+    .contacte-item {
+      display: flex; align-items: flex-start; gap: 1rem;
+      margin-bottom: 1.4rem;
+    }
+    .contacte-icon {
+      width: 36px; height: 36px; flex-shrink: 0;
+      background: var(--off-white);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem;
+      color: var(--red);
+    }
+    .contacte-item h4 { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-light); margin-bottom: 0.2rem; }
+    .contacte-item p, .contacte-item a {
+      font-size: 0.92rem; color: var(--text-dark);
+      text-decoration: none; line-height: 1.5;
+    }
+    .contacte-item a:hover { color: var(--red); }
+    .contacte-nota {
+      font-size: 0.85rem; color: var(--text-mid);
+      margin-top: 1.5rem; line-height: 1.6;
+    }
+    .map-container {
+      border-radius: 8px; overflow: hidden; height: 320px;
+    }
+    .map-container iframe { width: 100%; height: 100%; border: none; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--blue);
+      color: var(--white);
+      padding: 2rem 5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-brand h3 {
+      font-family: var(--font-serif);
+      font-size: 1.2rem; font-weight: 700; margin-bottom: 0.2rem;
+      color: var(--red);
+    }
+    .footer-brand p { font-size: 0.8rem; opacity: 0.85; color: var(--red); }
+    .footer-right {
+      display: flex; gap: 2.5rem; align-items: center;
+    }
+    .footer-right a {
+      text-decoration: none;
+      color: rgba(255,255,255,0.75);
+      font-size: 0.85rem;
+      transition: color 0.2s;
+    }
+    .footer-right a:hover { color: var(--white); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 0 1.5rem; }
+      #hero { padding: 0 2rem; }
+      #historia, #carta, #espai, #reserves, #contacte { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .historia-grid, .espai-grid, .reserves-grid, .contacte-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .carta-block { grid-template-columns: 1fr; gap: 2rem; }
+        .carta-block.reverse .carta-text { order: 0; }
+      .carta-block.reverse .carta-img { order: 0; }
+      .carta-block .carta-img { order: 2; }
+      .carta-block .carta-text { order: 1; }
+      .carta-block.reverse .carta-text { order: 1; }
+      .carta-block.reverse .carta-img { order: 2; }
+      .carta-block.arrossos .carta-text { order: 1; }
+      .carta-block.arrossos .carta-img { order: 2; }
+      .ressenyes-grid { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr 1fr; }
+      footer { flex-direction: column; text-align: center; padding: 2rem 1.5rem; }
+      .footer-right { flex-direction: column; gap: 0.8rem; }
+    }
+    @media (max-width: 700px) {
+      .historia-layout { grid-template-columns: 1fr !important; gap: 2rem !important; }
+      .features-grid { grid-template-columns: 1fr 1fr; }
+      .historia-quote { margin-top: 1rem; }
+    }
+    @media (max-width: 600px) {
+      .hero-content h1 { font-size: 2.2rem; }
+      .features-grid { grid-template-columns: 1fr 1fr; }
+      .btn-red { font-size: 0.75rem; padding: 0.7rem 1rem; white-space: nowrap; display: inline-block; letter-spacing: 0.04em; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <a class="nav-logo" href="#" onclick="showPage('home')">
+    <img src="https://i.imgur.com/OYFUfvn.jpeg" alt="La Gatzoneta" style="height:44px;width:auto;" />
+  </a>
+  <ul class="nav-links">
+    <li><a href="#" class="active" onclick="showPage('home');setActive(this)" data-i18n="Inici">Inici</a></li>
+
+    <li><a href="#" onclick="showPage('carta');setActive(this)" data-i18n="Cuina i carta">Cuina i carta</a></li>
+    <li><a href="#" onclick="showPage('espai');setActive(this)" data-i18n="Espai">Espai</a></li>
+    <li><a href="#" onclick="showPage('reserves');setActive(this)" data-i18n="Reserves">Reserves</a></li>
+    <li><a href="#" onclick="showPage('contacte');setActive(this)" data-i18n="Contacte">Contacte</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang-switcher">
+      <button class="lang-btn" onclick="toggleLang()" id="langBtn">🌐 CAT ▾</button>
+      <div class="lang-dropdown" id="langDropdown">
+        <button class="active-lang" data-lang="ca" onclick="setLang('ca')">CAT – Català</button>
+        <button data-lang="es" onclick="setLang('es')">CAST – Castellà</button>
+        <button data-lang="en" onclick="setLang('en')">ENG – English</button>
+        <button data-lang="fr" onclick="setLang('fr')">FRA – Français</button>
+      </div>
+    </div>
+    <a class="btn-reservar-nav" href="tel:+34972105671" data-i18n="Reservar taula">Reservar taula</a>
+    <button class="hamburger" onclick="toggleMobileNav()" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div id="mobile-nav">
+  <a href="#" onclick="showPage('home');closeMobileNav()" data-i18n="Inici">Inici</a>
+
+  <a href="#" onclick="showPage('carta');closeMobileNav()" data-i18n="Cuina i carta">Cuina i carta</a>
+  <a href="#" onclick="showPage('espai');closeMobileNav()" data-i18n="Espai">Espai</a>
+  <a href="#" onclick="showPage('reserves');closeMobileNav()" data-i18n="Reserves">Reserves</a>
+  <a href="#" onclick="showPage('contacte');closeMobileNav()" data-i18n="Contacte">Contacte</a>
+</div>
+
+<!-- ══════════════ HOME ══════════════ -->
+<div id="page-home" class="page active">
+
+  <section id="hero" style="padding-top:0">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <p class="hero-location" data-i18n="Palamós · Costa Brava">Palamós · Costa Brava</p>
+      <h1>Cuina marinera<br>i creativa al cor<br>de Palamós</h1>
+      <p>Treballem producte local de la Costa Brava.<br>Cuina mediterrània actual, creativa i propera,<br>pensada per compartir i gaudir sense presses.</p>
+      <div class="hero-btns">
+        <a class="btn-red" href="#" onclick="showPage('reserves')" data-i18n="Reservar taula">Reservar taula</a>
+        <a class="btn-outline-white" href="#" onclick="showPage('carta')" data-i18n="Veure carta">Veure carta</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARTA PREVIEW -->
+  <section style="padding: 5rem 5rem; background: var(--off-white); text-align:center;">
+    <p class="section-tag" data-i18n="Cuina i carta">Cuina i carta</p>
+    <h2 class="section-title" data-i18n="Mediterrània, marinera i creativa">Mediterrània, marinera i creativa</h2>
+    <p class="section-text" style="max-width:600px; margin: 0 auto 2.5rem;" data-i18n="La nostra carta és curta preview">La nostra carta és curta, s'adapta a la temporada i al producte que entra cada dia. Proposem plats per compartir: tapes creatives, marisc, arrossos, carns i postres.</p>
+    <div>
+      <a class="btn-red" href="#" onclick="showPage('carta')" data-i18n="Veure la carta">Veure la carta</a>
+    </div>
+  </section>
+
+  <!-- RESERVES CTA -->
+  <section style="padding: 3rem 5rem 2rem; background: var(--blue); color: white; text-align:center;">
+    <p class="section-tag" style="color:rgba(255,255,255,0.7)" data-i18n="Reserves">Reserves</p>
+    <h2 class="section-title" style="color:var(--red); margin-bottom:1rem" data-i18n="Reserva la teva taula">Reserva la teva taula</h2>
+    <p style="color:rgba(255,255,255,0.8); margin-bottom:2rem; max-width:500px; margin-left:auto; margin-right:auto" data-i18n="Et recomanem reservar">Et recomanem reservar: el nostre aforament és limitat i solem omplir-nos els caps de setmana i temporada alta.</p>
+    <a class="btn-outline-white" href="tel:+34972105671">📞 +34 972 10 56 71</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-brand">
+      <h3>La Gatzoneta</h3>
+      <p data-i18n="Cuina marinera creativa · Palamós">Cuina marinera creativa · Palamós</p>
+    </div>
+    <div class="footer-right">
+      <a href="https://www.instagram.com/lagatzoneta" target="_blank" rel="noopener">Instagram</a>
+      <a href="tel:+34972105671">+34 972 10 56 71</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════ CARTA ══════════════ -->
+<div id="page-carta" class="page">
+  <section id="carta" style="padding-top: 8rem;">
+    <div class="carta-intro">
+      <p class="section-tag" data-i18n="Cuina i carta">Cuina i carta</p>
+      <h2 class="section-title" data-i18n="Mediterrània, marinera i creativa">Mediterrània, marinera i creativa</h2>
+      <p data-i18n="La nostra carta és curta carta">La nostra carta és curta, s'adapta a la temporada i al producte que entra cada dia.<br>Proposem plats per compartir: tapes creatives, marisc, arrossos, carns i postres.</p>
+    </div>
+
+    <div class="carta-block">
+      <div class="carta-img">
+        <img src="https://i.imgur.com/NmlToie.png" alt="Del mar" style="width:100%;height:100%;object-fit:cover;border-radius:8px;" />
+      </div>
+      <div class="carta-text">
+        <h3 data-i18n="Del mar">Del mar</h3>
+        <ul class="carta-list">
+          <li data-i18n="Ravioli asiàtic de gamba, foie i costella ibèrica a baixa temperatura">Ravioli asiàtic de gamba, foie i costella ibèrica a baixa temperatura</li>
+          <li data-i18n="Croissant amb tartar de gamba blanca i llima">Croissant amb tartar de gamba blanca i llima</li>
+          <li data-i18n="Tataki de ventresca de tonyina Balfegó amb crema de pera nap i maionesa de Sangatxo">Tataki de ventresca de tonyina Balfegó amb crema de pera nap i maionesa de Sangatxo</li>
+          <li data-i18n="Brandada de peix de llotja amb cruixent de la seva pell">Brandada de peix de llotja amb cruixent de la seva pell</li>
+          <li data-i18n="Flor de tartar de tonyina">Flor de tartar de tonyina</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="carta-block reverse">
+      <div class="carta-text">
+        <h3 data-i18n="De la terra">De la terra</h3>
+        <ul class="carta-list">
+          <li data-i18n="Brioix de costella de porc a baixa temperatura">Brioix de costella de porc a baixa temperatura</li>
+          <li data-i18n="Steak tartar amb cremós de mostassa">Steak tartar amb cremós de mostassa</li>
+          <li data-i18n="Patates amb mojo picón">Patates amb mojo picón</li>
+          <li data-i18n="Croquetes cassolanes">Croquetes cassolanes</li>
+          <li data-i18n="Ensaladilla">Ensaladilla</li>
+        </ul>
+      </div>
+      <div class="carta-img">
+        <img src="https://i.imgur.com/HWX9OGH.png" alt="De la terra" style="width:100%;height:100%;object-fit:cover;border-radius:8px;" />
+      </div>
+    </div>
+
+    <div class="carta-block arrossos">
+      <div class="carta-img">
+        <img src="https://i.imgur.com/LDAyQLq.png" alt="Arrossos" style="width:100%;height:100%;object-fit:cover;border-radius:8px;" />
+      </div>
+      <div class="carta-text">
+        <h3 data-i18n="Arrossos">Arrossos</h3>
+        <ul class="carta-list">
+          <li data-i18n="Arrossos segons producte disponible">Arrossos segons producte disponible</li>
+          <li data-i18n="Paelles i arrossos mariners de temporada">Paelles i arrossos mariners de temporada amb Gamba de Palamós</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="carta-block reverse">
+      <div class="carta-text">
+        <h3 data-i18n="Dolços">Dolços</h3>
+        <ul class="carta-list">
+          <li data-i18n="Pastís de formatge">Pastís de formatge</li>
+          <li data-i18n="Torrada de Santa Teresa">Torrada de Santa Teresa de croissant LMDO amb gelat de ratafia</li>
+          <li data-i18n="Cremós de xocolata">Cremós de xocolata</li>
+          <li data-i18n="Semiesfera de xocolata, oli i sal">Semiesfera de xocolata, oli i sal</li>
+        </ul>
+      </div>
+      <div class="carta-img">
+        <img src="https://i.imgur.com/uI0VUOo.png" alt="Dolços" style="width:100%;height:100%;object-fit:cover;border-radius:8px;" />
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="footer-brand"><h3>La Gatzoneta</h3><p data-i18n="Cuina marinera creativa · Palamós">Cuina marinera creativa · Palamós</p></div>
+    <div class="footer-right">
+      <a href="https://www.instagram.com/lagatzoneta" target="_blank" rel="noopener">Instagram</a>
+      <a href="tel:+34972105671">+34 972 10 56 71</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════ ESPAI ══════════════ -->
+<div id="page-espai" class="page">
+  <section id="espai" style="padding-top: 8rem;">
+    <div class="espai-grid">
+      <div>
+        <p class="section-tag" data-i18n="Experiència i espai">Experiència i espai</p>
+        <h2 class="section-title">Un racó acollidor<br>al casc antic</h2>
+        <p class="section-text" style="text-align:justify; hyphens:none;" data-i18n="espai-text1">La Gatzoneta és un local acollidor, amb un menjador d'inspiració vintage de poques taules, una terrassa tranquil·la i un pis superior amb barra i taules altes.</p>
+        <p class="section-text" style="text-align:justify; hyphens:none;" data-i18n="espai-text2">L'ambient és familiar i relaxat, ideal per a parelles, grups petits d'amics o famílies que volen menjar bé sense presses.</p>
+        <p class="section-text" style="text-align:justify; hyphens:none;" data-i18n="espai-text3">El servei és proper i professional, quelcom que molts clients destaquen a les seves opinions.</p>
+      </div>
+      <div style="position:relative; width:100%; aspect-ratio:4/3; border-radius:8px;" id="espai-gallery" data-idx="0">
+        <img src="https://corestaurant.ch/frontend/images/Spain/Restaurants/23940/Slider/1-23940.webp" id="espai-img" alt="Espai La Gatzoneta" style="width:100%;height:100%;object-fit:cover;border-radius:8px;display:block;" />
+        <button onclick="espaiNav(-1)" style="position:absolute;top:50%;left:0.5rem;transform:translateY(-50%);background:rgba(0,0,0,0.5);color:white;border:none;font-size:1.8rem;line-height:1;cursor:pointer;padding:0.4rem 0.7rem;border-radius:4px;z-index:10;">&#8249;</button>
+        <button onclick="espaiNav(1)" style="position:absolute;top:50%;right:0.5rem;transform:translateY(-50%);background:rgba(0,0,0,0.5);color:white;border:none;font-size:1.8rem;line-height:1;cursor:pointer;padding:0.4rem 0.7rem;border-radius:4px;z-index:10;">&#8250;</button>
+        <div id="espai-counter" style="position:absolute;bottom:0.6rem;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.5);color:white;font-size:0.75rem;padding:0.2rem 0.7rem;border-radius:10px;pointer-events:none;">1 / 4</div>
+      </div>
+    </div>
+
+    <div class="ressenyes-tag" data-i18n="El que diuen de nosaltres">El que diuen de nosaltres</div>
+    <div class="ressenyes-grid">
+      <div class="ressenyacard">
+        <div class="stars">★★★★★</div>
+        <p data-i18n="ressenyа1">«Cuina ben elaborada i encertada. Vam compartir 6 o 7 plats i cap va decebre, ben al contrari. Hi tornarem segur.»</p>
+        <div style="margin-top:0.8rem; font-size:0.78rem; color:var(--text-light); font-weight:500; display:flex; justify-content:space-between; align-items:center;">
+          <span>Lluis Pujol · Restaurant Guru</span>
+          <a href="https://restaurantguru.com/La-Gatzoneta-Palamos/reviews?bylang=1" target="_blank" rel="noopener" style="font-size:0.72rem; color:var(--red); text-decoration:none; border:1px solid var(--red); padding:0.15rem 0.5rem; border-radius:3px;" data-i18n="Verificar">Verificar</a>
+        </div>
+      </div>
+      <div class="ressenyacard">
+        <div class="stars">★★★★★</div>
+        <p data-i18n="ressenyа2">«Hem quedat molt satisfets. No el coneixiem i ens ha sorprès. Tots els plats ens han agradat. Hi tornarem segur.»</p>
+        <div style="margin-top:0.8rem; font-size:0.78rem; color:var(--text-light); font-weight:500; display:flex; justify-content:space-between; align-items:center;">
+          <span>Ricard Sc · Restaurant Guru</span>
+          <a href="https://restaurantguru.com/La-Gatzoneta-Palamos/reviews?bylang=1" target="_blank" rel="noopener" style="font-size:0.72rem; color:var(--red); text-decoration:none; border:1px solid var(--red); padding:0.15rem 0.5rem; border-radius:3px;" data-i18n="Verificar">Verificar</a>
+        </div>
+      </div>
+      <div class="ressenyacard">
+        <div class="stars">★★★★★</div>
+        <p data-i18n="ressenyа3">«Tot de 10!!! Plats sorprenents, ambient genial i un equip encantador. Recomanadíssim!»</p>
+        <div style="margin-top:0.8rem; font-size:0.78rem; color:var(--text-light); font-weight:500; display:flex; justify-content:space-between; align-items:center;">
+          <span>Paula Ramon Pagès · Restaurant Guru</span>
+          <a href="https://restaurantguru.com/La-Gatzoneta-Palamos/reviews?bylang=1" target="_blank" rel="noopener" style="font-size:0.72rem; color:var(--red); text-decoration:none; border:1px solid var(--red); padding:0.15rem 0.5rem; border-radius:3px;" data-i18n="Verificar">Verificar</a>
+        </div>
+      </div>
+    </div>
+
+  </section>
+  <footer>
+    <div class="footer-brand"><h3>La Gatzoneta</h3><p data-i18n="Cuina marinera creativa · Palamós">Cuina marinera creativa · Palamós</p></div>
+    <div class="footer-right">
+      <a href="https://www.instagram.com/lagatzoneta" target="_blank" rel="noopener">Instagram</a>
+      <a href="tel:+34972105671">+34 972 10 56 71</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════ RESERVES ══════════════ -->
+<div id="page-reserves" class="page">
+  <section id="reserves" style="padding-top: 8rem;">
+    <div class="reserves-header">
+      <p class="section-tag" data-i18n="Reserves">Reserves</p>
+      <h2 class="section-title" style="color:var(--red)" data-i18n="Reserva la teva taula">Reserva la teva taula</h2>
+      <p data-i18n="Et recomanem reservar">Et recomanem reservar: el nostre aforament és limitat i solem omplir-nos els caps de setmana i temporada alta.</p>
+    </div>
+    <div class="reserves-grid">
+      <div class="reserves-left">
+        <h3 data-i18n="📞 Telèfon">📞 Telèfon</h3>
+        <a class="reserves-tel" href="tel:+34972105671">+34 972 10 56 71</a>
+        <a class="reserves-tel" href="tel:+34677822854">+34 677 822 854</a>
+        <div class="reserves-notes">
+          <p data-i18n="Acceptem reserves per a diners i sopars.">Acceptem reserves per a diners i sopars.</p>
+          <p data-i18n="Si no trobes disponibilitat">Si no trobes disponibilitat a l'horari que desitges, truca'ns i intentarem ajudar-te.</p>
+          <p data-i18n="Per a grups grans">Per a grups grans, contacta'ns per telèfon.</p>
+        </div>
+      </div>
+      <div>
+        <div class="horari-header" data-i18n="🕐 Horari">🕐 Horari</div>
+        <table class="horari-table">
+          <tr><td style="color:var(--red);font-weight:500" data-i18n="Dilluns">Dilluns</td><td class="tancat" data-i18n="Tancat">Tancat</td></tr>
+          <tr><td style="color:var(--red);font-weight:500" data-i18n="Dimarts">Dimarts</td><td>13:00–15:00, 20:00–22:30</td></tr>
+          <tr><td style="color:var(--red);font-weight:500" data-i18n="Dimecres">Dimecres</td><td>13:00–15:00, 20:00–22:00</td></tr>
+          <tr><td style="color:var(--red);font-weight:500" data-i18n="Dijous">Dijous</td><td>13:00–15:00, 20:00–22:00</td></tr>
+          <tr><td style="color:var(--red);font-weight:500" data-i18n="Divendres">Divendres</td><td>13:00–15:30, 20:00–22:15</td></tr>
+          <tr><td style="color:var(--red);font-weight:500" data-i18n="Dissabte">Dissabte</td><td>13:00–15:30, 20:00–22:15</td></tr>
+          <tr><td style="color:var(--red);font-weight:500" data-i18n="Diumenge">Diumenge</td><td>12:00–16:00</td></tr>
+        </table>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:3rem; padding-bottom:1rem;">
+      <button class="btn-red" onclick="document.getElementById('modal-reserva').style.display='flex'" style="font-size:1rem; padding:1rem 2.5rem;">
+        <span data-i18n="📅 Reservar taula ara">📅 Reservar taula ara</span>
+      </button>
+    </div>
+
+  </section>
+  <footer>
+    <div class="footer-brand"><h3>La Gatzoneta</h3><p data-i18n="Cuina marinera creativa · Palamós">Cuina marinera creativa · Palamós</p></div>
+    <div class="footer-right">
+      <a href="https://www.instagram.com/lagatzoneta" target="_blank" rel="noopener">Instagram</a>
+      <a href="tel:+34972105671">+34 972 10 56 71</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════ CONTACTE ══════════════ -->
+<div id="page-contacte" class="page">
+  <section id="contacte" style="padding-top: 8rem;">
+
+    <h2 class="contacte-title" data-i18n="Com arribar-hi">Com arribar-hi</h2>
+    <div class="contacte-grid">
+      <div>
+        <div class="contacte-item">
+          <div class="contacte-icon">📍</div>
+          <div>
+            <h4 data-i18n="Adreça">Adreça</h4>
+            <a href="https://www.google.com/maps/place/La+Gatzoneta/@41.8460113,3.1270095,17z/data=!3m1!4b1!4m6!3m5!1s0x12bbabfaf4af895f:0x70631d83376f06f4!8m2!3d41.8460073!4d3.1295844!16s%2Fg%2F11schy93ty?entry=ttu&g_ep=EgoyMDI2MDQwOC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener" style="color:var(--text-dark);text-decoration:none;">Carrer Pagès Ortiz, 53<br>17230 Palamós, Girona, España</a>
+          </div>
+        </div>
+        <div class="contacte-item">
+          <div class="contacte-icon">📞</div>
+          <div>
+            <h4 data-i18n="Telèfon">Telèfon</h4>
+            <a href="tel:+34972105671">+34 972 10 56 71</a>
+          </div>
+        </div>
+        <div class="contacte-item">
+          <div class="contacte-icon">✉️</div>
+          <div>
+            <h4 data-i18n="Email">Email</h4>
+            <a href="/cdn-cgi/l/email-protection#b1d8dfd7def1ddd0d6d0c5cbdedfd4c5d09fd2dedc"><span class="__cf_email__" data-cfemail="21484f474e614d404640555b4e4f4455400f424e4c">[email&#160;protected]</span></a>
+          </div>
+        </div>
+        <div class="contacte-item">
+          <div class="contacte-icon">📷</div>
+          <div>
+            <h4 data-i18n="Instagram">Instagram</h4>
+            <a href="https://www.instagram.com/lagatzoneta" target="_blank" rel="noopener">@lagatzoneta</a>
+          </div>
+        </div>
+        <p class="contacte-nota" data-i18n="contacte-nota">Som al casc antic de Palamós, a pocs minuts a peu del port i del passeig marítim. Hi ha aparcament públic a les immediacions (carrers propers i pàrkings municipals).</p>
+      </div>
+      <div class="map-container">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2976.5!2d3.1312!3d41.8465!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12bb0!2sCarrer+Pag%C3%A8s+Ortiz+53+Palam%C3%B3s!5e0!3m2!1sca!2ses"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+
+  </section>
+  <footer>
+    <div class="footer-brand"><h3>La Gatzoneta</h3><p data-i18n="Cuina marinera creativa · Palamós">Cuina marinera creativa · Palamós</p></div>
+    <div class="footer-right">
+      <a href="https://www.instagram.com/lagatzoneta" target="_blank" rel="noopener">Instagram</a>
+      <a href="tel:+34972105671">+34 972 10 56 71</a>
+    </div>
+  </footer>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  var espaiImages = ["https://corestaurant.ch/frontend/images/Spain/Restaurants/23940/Slider/1-23940.webp", "https://i.imgur.com/H4BZrOQ.png", "https://static1.ara.cat/clip/9cc1aad1-25c0-4ecf-a962-df82e70058a8_16-9-aspect-ratio_default_0_x1655y843.jpg"];
+  function espaiNav(dir) {
+    var gallery = document.getElementById('espai-gallery');
+    var idx = parseInt(gallery.getAttribute('data-idx')) + dir;
+    if (idx < 0) idx = espaiImages.length - 1;
+    if (idx >= espaiImages.length) idx = 0;
+    gallery.setAttribute('data-idx', idx);
+    document.getElementById('espai-img').src = espaiImages[idx];
+    document.getElementById('espai-counter').textContent = (idx+1) + ' / ' + espaiImages.length;
+  }
+
+  function enviarReserva() {
+    const nom = document.getElementById('res-nom').value.trim();
+    const tel = document.getElementById('res-tel').value.trim();
+    const email = document.getElementById('res-email').value.trim();
+    const data = document.getElementById('res-data').value;
+    const hora = document.getElementById('res-hora').value;
+    const persones = document.getElementById('res-persones').value;
+    const notes = document.getElementById('res-notes').value.trim();
+
+    // Camps obligatoris
+    if (!nom || !tel || !data || !hora || !persones) {
+      alert('Si us plau, omple tots els camps obligatoris (*).');
+      return;
+    }
+
+    // Desactivar el botó mentre s'envia
+    const btn = document.querySelector('#form-reserva button[onclick*="enviarReserva"]');
+    if (btn) { btn.disabled = true; btn.textContent = 'Enviant...'; }
+
+    // Construir el payload (només incloure email si està omplert)
+    const payload = {
+      _subject: 'Nova reserva · La Gatzoneta — ' + nom,
+      nom: nom,
+      telefon: tel,
+      data: data,
+      hora: hora,
+      persones: persones,
+      comentaris: notes || '(cap)'
+    };
+    if (email) {
+      payload.email = email;
+    }
+
+    // Enviar a Formspree
+    fetch('https://formspree.io/f/xvzdypvv', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function(res) {
+      if (res.ok) {
+        document.getElementById('form-reserva').style.display = 'none';
+        document.getElementById('form-ok').style.display = 'block';
+      } else {
+        if (btn) { btn.disabled = false; btn.textContent = 'Enviar sol·licitud de reserva'; }
+        alert('Error en enviar la reserva. Si us plau, truca al restaurant directament.');
+      }
+    }).catch(function() {
+      if (btn) { btn.disabled = false; btn.textContent = 'Enviar sol·licitud de reserva'; }
+      alert('Error de connexió. Si us plau, truca al restaurant directament.');
+    });
+  }
+
+  // Validar la data de reserva: bloqueja dilluns (restaurant tancat)
+  function validarData() {
+    var input = document.getElementById('res-data');
+    if (!input.value) return;
+    var parts = input.value.split('-');
+    var date = new Date(parts[0], parts[1] - 1, parts[2]);
+    // 0=Diumenge, 1=Dilluns, ..., 6=Dissabte
+    if (date.getDay() === 1) {
+      var msg = {
+        ca: 'El restaurant està tancat els dilluns. Si us plau, esculli un altre dia.',
+        es: 'El restaurante está cerrado los lunes. Por favor, elige otro día.',
+        en: 'The restaurant is closed on Mondays. Please choose another day.',
+        fr: 'Le restaurant est fermé le lundi. Veuillez choisir un autre jour.'
+      };
+      alert(msg[currentLang] || msg.ca);
+      input.value = '';
+    }
+  }
+
+  // Inicialitzar restriccions del camp data en carregar la pàgina
+  window.addEventListener('DOMContentLoaded', function() {
+    var input = document.getElementById('res-data');
+    if (!input) return;
+    var t = new Date();
+    var y = t.getFullYear();
+    var m = String(t.getMonth() + 1).padStart(2, '0');
+    var d = String(t.getDate()).padStart(2, '0');
+    input.min = y + '-' + m + '-' + d;
+  });
+
+  function toggleMobileNav() {
+    var nav = document.getElementById('mobile-nav');
+    nav.style.display = (nav.style.display === 'block') ? 'none' : 'block';
+  }
+  function closeMobileNav() {
+    document.getElementById('mobile-nav').style.display = 'none';
+  }
+  function showPage(page) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + page).classList.add('active');
+    window.scrollTo(0, 0);
+    closeMobileNav();
+  }
+  function setActive(el) {
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    el.classList.add('active');
+  }
+  function toggleLang() {
+    document.getElementById('langDropdown').classList.toggle('open');
+  }
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('.lang-switcher')) {
+      document.getElementById('langDropdown').classList.remove('open');
+    }
+  });
+  var currentLang = 'ca';
+  var i18nData = {
+    "Inici":{"ca":"Inici","es":"Inicio","en":"Home","fr":"Accueil"},
+    "Cuina i carta":{"ca":"Cuina i carta","es":"Cocina y carta","en":"Menu","fr":"Cuisine et carte"},
+    "Espai":{"ca":"Espai","es":"Espacio","en":"Space","fr":"Espace"},
+    "Reserves":{"ca":"Reserves","es":"Reservas","en":"Reservations","fr":"Réservations"},
+    "Contacte":{"ca":"Contacte","es":"Contacto","en":"Contact","fr":"Contact"},
+    "Reserva la teva taula":{"ca":"Reserva la teva taula","es":"Reserva tu mesa","en":"Book your table","fr":"Réservez votre table"},
+    "Reservar taula":{"ca":"Reservar taula","es":"Reservar mesa","en":"Book a table","fr":"Réserver une table"},
+    "Palamós · Costa Brava":{"ca":"Palamós · Costa Brava","es":"Palamós · Costa Brava","en":"Palamós · Costa Brava","fr":"Palamós · Costa Brava"},
+    "Cuina marinera creativa al cor de Palamós":{"ca":"Cuina marinera creativa al cor de Palamós","es":"Cocina marinera creativa en el corazón de Palamós","en":"Creative seafood cuisine in the heart of Palamós","fr":"Cuisine marine créative au cœur de Palamós"},
+    "Treballem producte local de la Costa Brava":{"ca":"Treballem producte local de la Costa Brava amb una cuina mediterrània actual, creativa i propera, pensada per compartir i gaudir sense presses.","es":"Trabajamos producto local de la Costa Brava con una cocina mediterránea actual, creativa y cercana, pensada para compartir y disfrutar sin prisas.","en":"We work with local produce from the Costa Brava, with a modern, creative and approachable Mediterranean cuisine, designed to share and enjoy at your own pace.","fr":"Nous travaillons le produit local de la Costa Brava avec une cuisine méditerranéenne actuelle, créative et proche, pensée pour partager et profiter sans hâte."},
+    "Veure carta":{"ca":"Veure carta","es":"Ver carta","en":"View menu","fr":"Voir la carte"},
+    "Mediterrània, marinera i creativa":{"ca":"Mediterrània, marinera i creativa","es":"Mediterránea, marinera y creativa","en":"Mediterranean, seafood and creative","fr":"Méditerranéenne, marine et créative"},
+    "La nostra carta és curta preview":{"ca":"La nostra carta és curta, s'adapta a la temporada i al producte que entra cada dia. Proposem plats per compartir: tapes creatives, marisc, arrossos, carns i postres.","es":"Nuestra carta es corta, se adapta a la temporada y al producto que llega cada día. Proponemos platos para compartir: tapas creativas, marisco, arroces, carnes y postres caseros.","en":"Our menu is short, adapting to the season and daily produce. We offer sharing dishes: creative tapas, seafood, rice dishes, meats and homemade desserts.","fr":"Notre carte est courte, elle s'adapte à la saison et au produit du jour. Nous proposons des plats à partager : tapas créatives, fruits de mer, riz, viandes et desserts maison."},
+    "Veure la carta":{"ca":"Veure la carta","es":"Ver la carta","en":"View the menu","fr":"Voir la carte"},
+    "Et recomanem reservar":{"ca":"Et recomanem reservar: el nostre aforament és limitat i solem omplir-nos els caps de setmana i temporada alta.","es":"Te recomendamos reservar: nuestro aforo es limitado y solemos llenarnos los fines de semana y en temporada alta.","en":"We recommend booking: our capacity is limited and we tend to fill up on weekends and during high season.","fr":"Nous vous recommandons de réserver : notre capacité est limitée et nous avons tendance à être complets les week-ends et en haute saison."},
+    "Cuina marinera creativa · Palamós":{"ca":"Cuina marinera creativa · Palamós","es":"Cocina marinera creativa · Palamós","en":"Creative seafood cuisine · Palamós","fr":"Cuisine marine créative · Palamós"},
+    "La nostra carta és curta carta":{"ca":"La nostra carta és curta, s'adapta a la temporada i al producte que entra cada dia. Proposem plats per compartir: tapes creatives, marisc, arrossos, carns i postres.","es":"Nuestra carta es corta, se adapta a la temporada y al producto que llega cada día. Proponemos platos para compartir: tapas creativas, marisco, arroces, carnes y postres caseros.","en":"Our menu is short, adapting to the season and daily produce. We offer sharing dishes: creative tapas, seafood, rice dishes, meats and homemade desserts.","fr":"Notre carte est courte, elle s'adapte à la saison et au produit du jour. Nous proposons des plats à partager : tapas créatives, fruits de mer, riz, viandes et desserts maison."},
+    "Del mar":{"ca":"Del mar","es":"Del mar","en":"From the sea","fr":"De la mer"},
+    "De la terra":{"ca":"De la terra","es":"De la tierra","en":"From the land","fr":"De la terre"},
+    "Arrossos":{"ca":"Arrossos","es":"Arroces","en":"Rice dishes","fr":"Riz"},
+    "Dolços":{"ca":"Dolços","es":"Dulces","en":"Desserts","fr":"Desserts"},
+    "Ravioli asiàtic de gamba, foie i costella ibèrica a baixa temperatura":{"ca":"Ravioli asiàtic de gamba, foie i costella ibèrica a baixa temperatura","es":"Ravioli asiático de gamba, foie y costilla ibérica a baja temperatura","en":"Asian prawn, foie gras and slow-cooked Iberian rib ravioli","fr":"Ravioli asiatique de crevette, foie gras et côte ibérique à basse température"},
+    "Croissant amb tartar de gamba blanca i llima":{"ca":"Croissant amb tartar de gamba blanca i llima","es":"Croissant con tartar de gamba blanca y lima","en":"Croissant with white prawn tartare and lime","fr":"Croissant avec tartare de crevette blanche et citron vert"},
+    "Tataki de ventresca de tonyina Balfegó amb crema de pera nap i maionesa de Sangatxo":{"ca":"Tataki de ventresca de tonyina Balfegó amb crema de pera nap i maionesa de Sangatxo","es":"Tataki de ventresca de atún Balfegó con crema de colirrábano y mahonesa de Sangatxo","en":"Balfegó tuna belly tataki with kohlrabi cream and Sangatxo mayonnaise","fr":"Tataki de ventrèche de thon Balfegó avec crème de chou-rave et mayonnaise de Sangatxo"},
+    "Brandada de peix de llotja amb cruixent de la seva pell":{"ca":"Brandada de peix de llotja amb cruixent de la seva pell","es":"Brandada de pescado de lonja con crujiente de su piel","en":"Fish market brandade with crispy skin","fr":"Brandade de poisson de criée avec croustillant de sa peau"},
+    "Flor de tartar de tonyina":{"ca":"Flor de tartar de tonyina","es":"Flor de tartar de atún","en":"Tuna tartare flower","fr":"Fleur de tartare de thon"},
+    "Brioix de costella de porc a baixa temperatura":{"ca":"Brioix de costella de porc a baixa temperatura","es":"Brioche de costilla de cerdo a baja temperatura","en":"Slow-cooked pork rib brioche","fr":"Brioche de côte de porc à basse température"},
+    "Steak tartar amb cremós de mostassa":{"ca":"Steak tartar amb cremós de mostassa","es":"Steak tartar con cremoso de mostaza","en":"Steak tartare with mustard cream","fr":"Steak tartare avec crémeux de moutarde"},
+    "Patates amb mojo picón":{"ca":"Patates amb mojo picón","es":"Patatas con mojo picón","en":"Potatoes with mojo picón","fr":"Pommes de terre au mojo picón"},
+    "Croquetes cassolanes":{"ca":"Croquetes cassolanes","es":"Croquetas caseras","en":"Homemade croquettes","fr":"Croquettes maison"},
+    "Ensaladilla":{"ca":"Ensaladilla","es":"Ensaladilla rusa","en":"Russian salad","fr":"Salade russe"},
+    "Arrossos segons producte disponible":{"ca":"Arrossos segons producte disponible","es":"Arroces según producto disponible","en":"Rice dishes according to available produce","fr":"Riz selon le produit disponible"},
+    "Paelles i arrossos mariners de temporada":{"ca":"Paelles i arrossos mariners de temporada amb Gamba de Palamós","es":"Paellas y arroces marineros de temporada con Gamba de Palamós","en":"Seasonal seafood paellas and rice dishes with Palamós prawn","fr":"Paëllas et riz mariniers de saison avec crevette de Palamós"},
+    "Pastís de formatge":{"ca":"Pastís de formatge","es":"Tarta de queso","en":"Cheesecake","fr":"Gâteau au fromage"},
+    "Torrada de Santa Teresa":{"ca":"Torrada de Santa Teresa de croissant LMDO amb gelat de ratafia","es":"Tostada de Santa Teresa de croissant LMDO con helado de ratafia","en":"Santa Teresa toast of LMDO croissant with ratafia ice cream","fr":"Toast Santa Teresa de croissant LMDO avec glace à la ratafia"},
+    "Cremós de xocolata":{"ca":"Cremós de xocolata","es":"Cremoso de chocolate","en":"Chocolate cream","fr":"Crémeux de chocolat"},
+    "Semiesfera de xocolata, oli i sal":{"ca":"Semiesfera de xocolata, oli i sal","es":"Semiesfera de chocolate, aceite y sal","en":"Chocolate, oil and salt hemisphere","fr":"Demi-sphère de chocolat, huile et sel"},
+    "Postres cassolanes originals":{"ca":"Postres cassolanes originals","es":"Postres caseros originales","en":"Original homemade desserts","fr":"Desserts maison originaux"},
+    "Experiència i espai":{"ca":"Experiència i espai","es":"Experiencia y espacio","en":"Experience & space","fr":"Expérience et espace"},
+    "Un racó acollidor al casc antic":{"ca":"Un racó acollidor al casc antic","es":"Un rincón acogedor en el casco antiguo","en":"A cosy corner in the old town","fr":"Un coin chaleureux dans le centre historique"},
+        "Verificar":{"ca":"Verificar","es":"Verificar","en":"Verify","fr":"Vérifier"},
+    "ressenyа1":{
+      "ca":"«Cuina ben elaborada i encertada. Vam compartir 6 o 7 plats i cap va decebre, ben al contrari. Hi tornarem segur.»",
+      "es":"«Cocina bien elaborada y acertada. Compartimos 6 o 7 platos y ninguno decepcionó, todo lo contrario. Volveremos seguro.»",
+      "en":"«Well-prepared and judicious cuisine. We shared 6 or 7 dishes and none of them disappointed, on the contrary. We will return for sure.»",
+      "fr":"«Cuisine bien préparée et judicieuse. Nous avons partagé 6 ou 7 plats et aucun n'a déçu, bien au contraire. Nous reviendrons c'est sûr.»"
+    },
+    "ressenyа2":{
+      "ca":"«Hem quedat molt satisfets. No el coneixiem i ens ha sorprès. Tots els plats ens han agradat. Hi tornarem segur.»",
+      "es":"«Hemos quedado muy satisfechos. No lo conocíamos y nos ha sorprendido. Todos los platos nos han gustado. Volveremos seguro.»",
+      "en":"«We were very satisfied. We didn't know it and it surprised us. We liked all the dishes. We'll definitely be back.»",
+      "fr":"«Nous avons été très satisfaits. Nous ne le connaissions pas et nous avons été surpris. Tous les plats nous ont plu. Nous reviendrons c'est sûr.»"
+    },
+    "ressenyа3":{
+      "ca":"«Tot de 10!!! Plats sorprenents, ambient genial i un equip encantador. Recomanadíssim!»",
+      "es":"«¡Todo de 10!!! Platos sorprendentes, ambiente genial y un equipo encantador. ¡Muy recomendable!»",
+      "en":"«Everything a 10!!! Surprising dishes, great atmosphere and a lovely team. Highly recommended!»",
+      "fr":"«Tout à 10 !!! Des plats surprenants, une ambiance géniale et une équipe charmante. Très recommandé !»"
+    },
+    "espai-text1":{"ca":"La Gatzoneta és un local acollidor, amb un menjador d'inspiració vintage de poques taules, una terrassa tranquil·la i un pis superior amb barra i taules altes.","es":"La Gatzoneta es un local acogedor, con un comedor de inspiración vintage de pocas mesas, una terraza tranquila y un piso superior con barra y mesas altas.","en":"La Gatzoneta is a welcoming venue, with a vintage-inspired dining room with just a few tables, a quiet terrace and an upper floor with a bar and high tables.","fr":"La Gatzoneta est un endroit chaleureux, avec une salle à manger d'inspiration vintage à quelques tables, une terrasse tranquille et un étage supérieur avec bar et tables hautes."},
+    "espai-text2":{"ca":"L'ambient és familiar i relaxat, ideal per a parelles, grups petits d'amics o famílies que volen menjar bé sense presses.","es":"El ambiente es familiar y relajado, ideal para parejas, grupos pequeños de amigos o familias que quieren comer bien sin prisas.","en":"The atmosphere is family-friendly and relaxed, ideal for couples, small groups of friends or families who want to eat well without rushing.","fr":"L'ambiance est familiale et détendue, idéale pour les couples, les petits groupes d'amis ou les familles qui veulent bien manger sans se presser."},
+    "espai-text3":{"ca":"El servei és proper i professional, quelcom que molts clients destaquen a les seves opinions.","es":"El servicio es cercano y profesional, algo que muchos clientes destacan en sus opiniones.","en":"The service is warm and professional, something many customers highlight in their reviews.","fr":"Le service est chaleureux et professionnel, quelque chose que de nombreux clients soulignent dans leurs avis."},
+    "El que diuen de nosaltres":{"ca":"El que diuen de nosaltres","es":"Lo que dicen de nosotros","en":"What people say about us","fr":"Ce qu'on dit de nous"},
+    "ressenyа1":{"ca":"«Excel·lent restaurant, producte local i cuina creativa.»","es":"«Excelente restaurante, producto local y cocina creativa.»","en":"«Excellent restaurant, local produce and creative cuisine.»","fr":"«Excellent restaurant, produits locaux et cuisine créative.»"},
+    "ressenyа2":{"ca":"«Delícies locals i creativitat culinària, imprescindible per als amants de la bona taula.»","es":"«Delicias locales y creatividad culinaria, imprescindible para los amantes de la buena mesa.»","en":"«Local delights and culinary creativity, a must for lovers of fine dining.»","fr":"«Délices locaux et créativité culinaire, incontournable pour les amateurs de bonne table.»"},
+    "ressenyа3":{"ca":"«Excel·lent menjar en un local bonic i relaxat, fantàstic per fer un picoteig.»","es":"«Excelente comida en un local bonito y relajado, fantástico para picar.»","en":"«Excellent food in a lovely, relaxed venue, fantastic for sharing plates.»","fr":"«Excellente cuisine dans un beau local détendu, fantastique pour grignoter.»"},
+    "📞 Telèfon":{"ca":"📞 Telèfon","es":"📞 Teléfono","en":"📞 Phone","fr":"📞 Téléphone"},
+    "Acceptem reserves per a diners i sopars.":{"ca":"Acceptem reserves per a diners i sopars.","es":"Aceptamos reservas para comidas y cenas.","en":"We accept reservations for lunch and dinner.","fr":"Nous acceptons les réservations pour le déjeuner et le dîner."},
+    "Si no trobes disponibilitat":{"ca":"Si no trobes disponibilitat a l'horari que desitges, truca'ns i intentarem ajudar-te.","es":"Si no encuentras disponibilidad en el horario que deseas, llámanos e intentaremos ayudarte.","en":"If you can't find availability at your preferred time, call us and we'll try to help.","fr":"Si vous ne trouvez pas de disponibilité à l'horaire souhaité, appelez-nous et nous essaierons de vous aider."},
+    "Per a grups grans":{"ca":"Per a grups grans, contacta'ns per telèfon.","es":"Para grupos grandes, contáctanos por teléfono.","en":"For large groups, please contact us by phone.","fr":"Pour les grands groupes, contactez-nous par téléphone."},
+    "🕐 Horari":{"ca":"🕐 Horari","es":"🕐 Horario","en":"🕐 Opening hours","fr":"🕐 Horaires"},
+    "Dilluns":{"ca":"Dilluns","es":"Lunes","en":"Monday","fr":"Lundi"},
+    "Dimarts":{"ca":"Dimarts","es":"Martes","en":"Tuesday","fr":"Mardi"},
+    "Dimecres":{"ca":"Dimecres","es":"Miércoles","en":"Wednesday","fr":"Mercredi"},
+    "Dijous":{"ca":"Dijous","es":"Jueves","en":"Thursday","fr":"Jeudi"},
+    "Divendres":{"ca":"Divendres","es":"Viernes","en":"Friday","fr":"Vendredi"},
+    "Dissabte":{"ca":"Dissabte","es":"Sábado","en":"Saturday","fr":"Samedi"},
+    "Diumenge":{"ca":"Diumenge","es":"Domingo","en":"Sunday","fr":"Dimanche"},
+    "Tancat":{"ca":"Tancat","es":"Cerrado","en":"Closed","fr":"Fermé"},
+    "📅 Reservar taula ara":{"ca":"📅 Reservar taula ara","es":"📅 Reservar mesa ahora","en":"📅 Book a table now","fr":"📅 Réserver une table maintenant"},
+    "Com arribar-hi":{"ca":"Com arribar-hi","es":"Cómo llegar","en":"How to find us","fr":"Comment nous trouver"},
+    "Adreça":{"ca":"Adreça","es":"Dirección","en":"Address","fr":"Adresse"},
+    "Telèfon":{"ca":"Telèfon","es":"Teléfono","en":"Phone","fr":"Téléphone"},
+    "Email":{"ca":"Email","es":"Email","en":"Email","fr":"E-mail"},
+    "Instagram":{"ca":"Instagram","es":"Instagram","en":"Instagram","fr":"Instagram"},
+    "contacte-nota":{"ca":"Som al casc antic de Palamós, a pocs minuts a peu del port i del passeig marítim. Hi ha aparcament públic a les immediacions (carrers propers i pàrkings municipals).","es":"Estamos en el casco antiguo de Palamós, a pocos minutos a pie del puerto y el paseo marítimo. Hay aparcamiento público en los alrededores (calles cercanas y aparcamientos municipales).","en":"We are in the old town of Palamós, a few minutes' walk from the port and the seafront promenade. There is public parking nearby (adjacent streets and municipal car parks).","fr":"Nous sommes dans le centre historique de Palamós, à quelques minutes à pied du port et de la promenade maritime. Il y a un parking public à proximité (rues adjacentes et parkings municipaux)."},
+    "Ompli el formulari":{"ca":"Ompliu el formulari i confirmarem la reserva per telèfon o email.","es":"Rellena el formulario y confirmaremos la reserva por teléfono o email.","en":"Fill in the form and we will confirm your booking by phone or email.","fr":"Remplissez le formulaire et nous confirmerons la réservation par téléphone ou e-mail."},
+    "Nom i cognoms *":{"ca":"Nom i cognoms *","es":"Nombre y apellidos *","en":"Full name *","fr":"Nom et prénom *"},
+    "Telefon *":{"ca":"Telèfon *","es":"Teléfono *","en":"Phone *","fr":"Téléphone *"},
+    "Data *":{"ca":"Data *","es":"Fecha *","en":"Date *","fr":"Date *"},
+    "Hora *":{"ca":"Hora *","es":"Hora *","en":"Time *","fr":"Heure *"},
+    "Nombre de persones *":{"ca":"Nombre de persones *","es":"Número de personas *","en":"Number of guests *","fr":"Nombre de personnes *"},
+    "Notes o allergies":{"ca":"Notes o al·lèrgies","es":"Notas o alergias","en":"Notes or allergies","fr":"Notes ou allergies"},
+    "El teu nom":{"ca":"El teu nom","es":"Tu nombre","en":"Your name","fr":"Votre nom"},
+    "Algun comentari especial...":{"ca":"Algun comentari especial...","es":"Algún comentario especial...","en":"Any special request...","fr":"Un commentaire spécial..."},
+    "Selecciona":{"ca":"Selecciona","es":"Selecciona","en":"Select","fr":"Sélectionner"},
+    "Enviar sollicitud de reserva":{"ca":"Enviar sol·licitud de reserva","es":"Enviar solicitud de reserva","en":"Send booking request","fr":"Envoyer la demande de réservation"},
+    "Us confirmarem 24h":{"ca":"Us confirmarem la reserva en un màxim de 24h.","es":"Confirmaremos la reserva en un máximo de 24h.","en":"We'll confirm your booking within 24 hours.","fr":"Nous confirmerons la réservation dans les 24 heures."},
+    "Sollicitud enviada!":{"ca":"Sol·licitud enviada!","es":"¡Solicitud enviada!","en":"Request sent!","fr":"Demande envoyée !"},
+    "confirmacio-ok":{"ca":"Confirmarem la reserva per telèfon o email en les pròximes 24 hores. Gràcies.","es":"Confirmaremos la reserva por teléfono o email en las próximas 24h. ¡Gracias!","en":"We'll confirm your booking by phone or email within 24 hours. Thank you!","fr":"Nous confirmerons la réservation par téléphone ou e-mail dans les 24 heures. Merci !"},
+    "Tancar":{"ca":"Tancar","es":"Cerrar","en":"Close","fr":"Fermer"}
+  };
+
+  function applyTranslations(lang) {
+    currentLang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(function(el) {
+      var key = el.getAttribute('data-i18n');
+      if (i18nData[key] && i18nData[key][lang]) {
+        el.textContent = i18nData[key][lang];
+      }
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function(el) {
+      var key = el.getAttribute('data-i18n-placeholder');
+      if (i18nData[key] && i18nData[key][lang]) {
+        el.placeholder = i18nData[key][lang];
+      }
+    });
+    var labels = {ca:'CAT', es:'CAST', en:'ENG', fr:'FRA'};
+    document.getElementById('langBtn').textContent = '🌐 ' + labels[lang] + ' ▾';
+    document.querySelectorAll('.lang-dropdown button').forEach(function(b) {
+      b.classList.remove('active-lang');
+    });
+    document.querySelectorAll('.lang-dropdown button[data-lang="' + lang + '"]').forEach(function(b) {
+      b.classList.add('active-lang');
+    });
+  }
+
+  function setLang(lang) {
+    document.getElementById('langDropdown').classList.remove('open');
+    applyTranslations(lang);
+  }
+
+  
+
+</script>
+
+
+<!-- MODAL RESERVA GLOBAL -->
+<div id="modal-reserva" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:1000; align-items:center; justify-content:center; padding:1rem;">
+  <div style="background:white; border-radius:12px; padding:2.5rem; max-width:480px; width:100%; position:relative; max-height:90vh; overflow-y:auto;">
+    <button onclick="document.getElementById('modal-reserva').style.display='none'" style="position:absolute; top:1rem; right:1rem; background:none; border:none; font-size:1.4rem; cursor:pointer; color:#888;">✕</button>
+    <h3 style="font-family:'Playfair Display',serif; font-size:1.6rem; margin-bottom:0.3rem;" data-i18n="Reservar taula">Reservar taula</h3>
+    <p style="color:#888; font-size:0.85rem; margin-bottom:1.5rem;" data-i18n="Ompli el formulari">Ompliu el formulari i confirmarem la reserva per telèfon o email.</p>
+    <div id="form-reserva">
+      <div style="margin-bottom:1rem;">
+        <label style="font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;color:#555;display:block;margin-bottom:0.4rem;" data-i18n="Nom i cognoms *">Nom i cognoms *</label>
+        <input id="res-nom" type="text" data-i18n-placeholder="El teu nom" placeholder="El teu nom" style="width:100%;padding:0.75rem 1rem;border:1px solid #ddd;border-radius:6px;font-size:0.95rem;outline:none;" />
+      </div>
+      <div style="margin-bottom:1rem;">
+        <label style="font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;color:#555;display:block;margin-bottom:0.4rem;" data-i18n="Telefon *">Telefon *</label>
+        <input id="res-tel" type="tel" placeholder="+34 000 000 000" style="width:100%;padding:0.75rem 1rem;border:1px solid #ddd;border-radius:6px;font-size:0.95rem;outline:none;" />
+      </div>
+      <div style="margin-bottom:1rem;">
+        <label style="font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;color:#555;display:block;margin-bottom:0.4rem;" data-i18n="Email">Email</label>
+        <input id="res-email" type="email" placeholder="correu@exemple.com" style="width:100%;padding:0.75rem 1rem;border:1px solid #ddd;border-radius:6px;font-size:0.95rem;outline:none;" />
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;">
+        <div>
+          <label style="font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;color:#555;display:block;margin-bottom:0.4rem;" data-i18n="Data *">Data *</label>
+          <input id="res-data" type="date" onchange="validarData()" style="width:100%;padding:0.75rem 1rem;border:1px solid #ddd;border-radius:6px;font-size:0.95rem;outline:none;" />
+        </div>
+        <div>
+          <label style="font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;color:#555;display:block;margin-bottom:0.4rem;" data-i18n="Hora *">Hora *</label>
+          <select id="res-hora" style="width:100%;padding:0.75rem 1rem;border:1px solid #ddd;border-radius:6px;font-size:0.95rem;outline:none;background:white;">
+            <option value="" data-i18n="Selecciona">Selecciona</option>
+            <option>13:00</option><option>13:30</option><option>14:00</option>
+            <option>14:30</option><option>15:00</option><option>15:30</option>
+            <option>20:00</option><option>20:30</option><option>21:00</option>
+            <option>21:30</option><option>22:00</option><option>22:30</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-bottom:1.5rem;">
+        <label style="font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;color:#555;display:block;margin-bottom:0.4rem;" data-i18n="Nombre de persones *">Nombre de persones *</label>
+        <select id="res-persones" style="width:100%;padding:0.75rem 1rem;border:1px solid #ddd;border-radius:6px;font-size:0.95rem;outline:none;background:white;">
+          <option value="" data-i18n="Selecciona">Selecciona</option>
+          <option>1 persona</option><option>2 persones</option><option>3 persones</option>
+          <option>4 persones</option><option>5 persones</option><option>6 persones</option>
+          <option>7 persones</option><option>8 persones</option>
+          <option>Mes de 8 (grup gran)</option>
+        </select>
+      </div>
+      <div style="margin-bottom:1.5rem;">
+        <label style="font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;color:#555;display:block;margin-bottom:0.4rem;" data-i18n="Notes o allergies">Notes o allergies</label>
+        <textarea id="res-notes" data-i18n-placeholder="Algun comentari especial..." placeholder="Algun comentari especial..." rows="3" style="width:100%;padding:0.75rem 1rem;border:1px solid #ddd;border-radius:6px;font-size:0.95rem;outline:none;resize:none;"></textarea>
+      </div>
+      <button onclick="enviarReserva()" style="width:100%;background:#d42b2b;color:white;border:none;padding:1rem;border-radius:6px;font-size:0.95rem;font-weight:500;cursor:pointer;" data-i18n="Enviar sollicitud de reserva">Enviar sol·licitud de reserva</button>
+      <p style="font-size:0.78rem;color:#aaa;text-align:center;margin-top:0.8rem;" data-i18n="Us confirmarem 24h">Us confirmarem la reserva en un maxim de 24h.</p>
+    </div>
+    <div id="form-ok" style="display:none;text-align:center;padding:2rem 0;">
+      <div style="font-size:3rem;margin-bottom:1rem;">✅</div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:0.5rem;" data-i18n="Sollicitud enviada!">Sol·licitud enviada!</h3>
+      <p style="color:#666;font-size:0.9rem;" data-i18n="confirmacio-ok">Confirmarem la reserva per telèfon o email en les pròximes 24 hores. Gràcies.</p>
+      <button onclick="document.getElementById('modal-reserva').style.display='none';document.getElementById('form-ok').style.display='none';document.getElementById('form-reserva').style.display='block';" style="margin-top:1.5rem;background:none;border:1px solid #ddd;padding:0.6rem 1.5rem;border-radius:6px;cursor:pointer;" data-i18n="Tancar">Tancar</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>
